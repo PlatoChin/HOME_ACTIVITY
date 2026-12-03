@@ -1,0 +1,12 @@
+# 保單 PDF 原檔與含個資的原始檔不進 git
+*.pdf
+*.PDF
+
+# 系統與編輯器檔案
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+~$*

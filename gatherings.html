@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家庭聚會</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>家庭聚會</h1>
+    <p>年節團圓、生日、家族聚餐都在這裡。</p>
+    <nav>
+      <a href="index.html">首頁</a>
+      <a href="gatherings.html" aria-current="page">家庭聚會</a>
+      <a href="activities.html">活動紀錄</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>即將到來</h2>
+      <ul class="list" id="upcoming"></ul>
+    </section>
+    <section>
+      <h2>過去的聚會</h2>
+      <ul class="list" id="past"></ul>
+    </section>
+  </main>
+  <footer>在 <code>assets/activities.js</code> 把活動的 <code>type</code> 設為 <code>"聚會"</code>，就會出現在這一頁。</footer>
+  <script src="assets/activities.js"></script>
+  <script src="assets/portal.js"></script>
+</body>
+</html>

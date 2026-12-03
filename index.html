@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家庭入口網站</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>家庭入口網站</h1>
+    <p>記錄全家的活動與聚會。</p>
+    <nav>
+      <a href="index.html" aria-current="page">首頁</a>
+      <a href="gatherings.html">家庭聚會</a>
+      <a href="activities.html">活動紀錄</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>入口</h2>
+      <div class="tiles">
+        <a class="tile" href="gatherings.html"><strong>家庭聚會</strong><span>即將到來與過去的聚會</span></a>
+        <a class="tile" href="activities.html"><strong>活動紀錄</strong><span>全家所有活動的時間軸</span></a>
+      </div>
+    </section>
+    <section>
+      <h2>最近的活動</h2>
+      <ul class="list" id="recent"></ul>
+    </section>
+  </main>
+  <footer>新增活動：編輯 <code>assets/activities.js</code>。</footer>
+  <script src="assets/activities.js"></script>
+  <script src="assets/portal.js"></script>
+</body>
+</html>
