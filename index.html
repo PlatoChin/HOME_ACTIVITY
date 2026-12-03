@@ -8,8 +8,13 @@
 </head>
 <body>
   <header>
-    <h1>家庭入口網站</h1>
-    <p>記錄全家的活動與聚會。</p>
+    <div class="hero">
+      <div class="text">
+        <h1>秦奶奶家<span class="wave">👋</span></h1>
+        <p>全家的聚會、旅行、生日和每個開心的日子，都記在這裡。</p>
+      </div>
+      <div class="art" data-art="hero"></div>
+    </div>
     <nav>
       <a href="index.html" aria-current="page">首頁</a>
       <a href="gatherings.html">家庭聚會</a>
@@ -18,10 +23,25 @@
   </header>
   <main>
     <section>
+      <!-- 家庭聚會入口網站：要換網址時改這裡的 href -->
+      <a class="portal-link" id="gathering-portal" href="https://platochin.github.io/Plato-Family-Dinner/" target="_blank" rel="noopener">
+        <span class="icon big" data-art="聚會"></span>
+        <span class="label"><strong>家庭聚會入口網站</strong><span class="desc">每月壽星家聚、年節團圓、聚會相簿</span></span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </section>
+    <section>
+      <div class="next" id="next"></div>
+    </section>
+    <section>
+      <h2>我們一起做過的事</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+    <section>
       <h2>入口</h2>
       <div class="tiles">
-        <a class="tile" href="gatherings.html"><strong>家庭聚會</strong><span>即將到來與過去的聚會</span></a>
-        <a class="tile" href="activities.html"><strong>活動紀錄</strong><span>全家所有活動的時間軸</span></a>
+        <a class="tile" href="gatherings.html"><span class="icon" data-art="聚會"></span><div><strong>家庭聚會</strong><span class="desc">每月壽星家聚、年節團圓</span></div></a>
+        <a class="tile" href="activities.html"><span class="icon" data-art="旅遊"></span><div><strong>活動紀錄</strong><span class="desc">全家所有活動的時間軸</span></div></a>
       </div>
     </section>
     <section>
@@ -29,7 +49,8 @@
       <ul class="list" id="recent"></ul>
     </section>
   </main>
-  <footer>新增活動：編輯 <code>assets/activities.js</code>。</footer>
+  <footer><span class="hearts">♥ ♥ ♥</span>新增活動：編輯 <code>assets/activities.js</code>。</footer>
+  <script src="assets/art.js"></script>
   <script src="assets/activities.js"></script>
   <script src="assets/portal.js"></script>
 </body>
