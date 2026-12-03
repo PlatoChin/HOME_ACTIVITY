@@ -10,3 +10,7 @@ desktop.ini
 .idea/
 *.swp
 ~$*
+
+# LINE 聊天紀錄原始匯出檔（含私人對話）不進 git
+LINE*.txt
+*聊天*.txt
