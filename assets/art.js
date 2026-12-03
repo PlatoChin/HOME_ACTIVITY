@@ -70,6 +70,11 @@
       '<path d="M24 5v5" stroke="#c4553a" stroke-width="2"/><rect x="18" y="9" width="12" height="4" rx="2" fill="#ffcf5c"/>' +
       '<ellipse cx="24" cy="24" rx="13" ry="11" fill="#e8454a"/><path d="M24 13v22M17 15q-4 9 0 18M31 15q4 9 0 18" stroke="#c4303a" stroke-width="1.5" fill="none"/>' +
       '<rect x="18" y="34" width="12" height="4" rx="2" fill="#ffcf5c"/><path d="M21 38v6M24 38v7M27 38v6" stroke="#ffcf5c" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    "保險":
+      '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#dcefff"/>' +
+      '<path d="M24 8 37 13v9c0 9-6 15-13 18-7-3-13-9-13-18v-9Z" fill="#4f94d4"/>' +
+      '<path d="M24 12 33 15.5v6.5c0 6.5-4 11-9 13.5-5-2.5-9-7-9-13.5v-6.5Z" fill="#e8f5ff"/>' +
+      '<path d="M24 31c-3-3-7-5-5-8 1-2 4-2 5 1 1-3 4-3 5-1 2 3-2 5-5 8Z" fill="#f07a7a"/></svg>',
     "日常":
       '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#dff4e8"/>' +
       '<path d="M10 23 24 11l14 12" fill="none" stroke="#7cc6a4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
