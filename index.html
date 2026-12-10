@@ -29,26 +29,6 @@
     </div>
   </header>
   <main>
-    <section class="links">
-      <!-- 家庭聚會入口網站：要換網址時改這裡的 href -->
-      <a class="portal-link" id="gathering-portal" href="https://platochin.github.io/Plato-Family-Dinner/" target="_blank" rel="noopener">
-        <span class="icon big" data-art="聚會"></span>
-        <span class="label"><strong>家庭聚會</strong><span class="desc">每月壽星家聚、年節團圓、聚會相簿</span></span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <!-- 家庭旅遊：站內頁面 -->
-      <a class="portal-link travel" id="travel-link" href="trips.html">
-        <span class="icon big" data-art="旅遊"></span>
-        <span class="label"><strong>家庭旅遊</strong><span class="desc">每趟旅行的計畫、行程與照片</span></span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-      <!-- 家庭保險：連到 Plato 的 Claude 專案頁（需登入 Plato 的帳號才能開）。點了會先跳出「沒有權限」視窗，見 assets/links.js -->
-      <a class="portal-link insurance" id="insurance-link" data-private="true" href="https://claude.ai/code/project/chan_01YAfmuYcWU1WDkNjkwFkt8x?overviewDoc=artifact%3A9fb7c634-e9f3-4982-9f8a-720e0d2d7e09" target="_blank" rel="noopener">
-        <span class="icon big" data-art="保險"></span>
-        <span class="label"><strong>家庭保險</strong><span class="desc">全家保單整理與保障總覽</span></span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
-    </section>
     <section>
       <div class="sec-head"><h2>我們這一家 <span class="h-emoji" aria-hidden="true">🏠</span></h2></div>
       <!-- 家庭合照：換照片時替換 photos/family/qin-family.jpg -->
@@ -94,6 +74,10 @@
       </div>
     </section>
     <section>
+      <div class="sec-head"><h2>最近的活動</h2><a class="all" href="activities.html">查看全部 →</a></div>
+      <ul class="list" id="recent"></ul>
+    </section>
+    <section>
       <div class="next" id="next"></div>
     </section>
     <section>
@@ -110,10 +94,6 @@
         <a class="cat" href="activities.html#日常"><span class="icon" data-art="日常"></span>日常</a>
         <a class="cat" href="activities.html"><span class="icon" data-art="全部"></span>全部活動</a>
       </div>
-    </section>
-    <section>
-      <div class="sec-head"><h2>最近的活動</h2><a class="all" href="activities.html">查看全部 →</a></div>
-      <ul class="list" id="recent"></ul>
     </section>
   </main>
   <dialog class="no-access" id="no-access" aria-labelledby="no-access-title">
