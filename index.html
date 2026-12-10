@@ -7,6 +7,17 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="index.html"><span class="logo" data-art="日常"></span><span>秦奶奶家<small>FAMILY CLUB</small></span></a>
+      <nav>
+        <a href="index.html" aria-current="page">首頁</a>
+        <a href="trips.html">家庭旅遊</a>
+        <a href="gatherings.html">家庭聚會</a>
+        <a href="activities.html">活動紀錄</a>
+      </nav>
+    </div>
+  </div>
   <header>
     <div class="hero">
       <div class="text">
@@ -15,12 +26,6 @@
       </div>
       <div class="art" data-art="hero"></div>
     </div>
-    <nav>
-      <a href="index.html" aria-current="page">首頁</a>
-      <a href="trips.html">家庭旅遊</a>
-      <a href="gatherings.html">家庭聚會</a>
-      <a href="activities.html">活動紀錄</a>
-    </nav>
   </header>
   <main>
     <section class="links">
@@ -47,19 +52,22 @@
       <div class="next" id="next"></div>
     </section>
     <section>
-      <h2>我們一起做過的事</h2>
+      <div class="sec-head"><h2>我們一起做過的事</h2></div>
       <div class="stats" id="stats"></div>
     </section>
     <section>
-      <h2>入口</h2>
-      <div class="tiles">
-        <a class="tile" href="gatherings.html"><span class="icon" data-art="聚會"></span><div><strong>家庭聚會</strong><span class="desc">每月壽星家聚、年節團圓</span></div></a>
-        <a class="tile" href="trips.html"><span class="icon" data-art="旅遊"></span><div><strong>家庭旅遊</strong><span class="desc">旅遊計畫、每日行程、相簿</span></div></a>
-        <a class="tile" href="activities.html"><span class="icon" data-art="旅遊"></span><div><strong>活動紀錄</strong><span class="desc">全家所有活動的時間軸</span></div></a>
+      <div class="sec-head"><h2>探索分類</h2></div>
+      <div class="cats">
+        <a class="cat" href="trips.html"><span class="icon" data-art="旅遊"></span>家庭旅遊</a>
+        <a class="cat" href="gatherings.html"><span class="icon" data-art="聚會"></span>家庭聚會</a>
+        <a class="cat" href="activities.html#生日"><span class="icon" data-art="生日"></span>生日</a>
+        <a class="cat" href="activities.html#節慶"><span class="icon" data-art="節慶"></span>節慶</a>
+        <a class="cat" href="activities.html#日常"><span class="icon" data-art="日常"></span>日常</a>
+        <a class="cat" href="activities.html"><span class="icon" data-art="全部"></span>全部活動</a>
       </div>
     </section>
     <section>
-      <h2>最近的活動</h2>
+      <div class="sec-head"><h2>最近的活動</h2><a class="all" href="activities.html">查看全部 →</a></div>
       <ul class="list" id="recent"></ul>
     </section>
   </main>
