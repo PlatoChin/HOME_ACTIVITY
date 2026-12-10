@@ -335,3 +335,4 @@ body { background: radial-gradient(circle at 1px 1px, rgba(20,177,168,.10) 1.5px
 @keyframes floaty { 0%,100% { transform: translateY(0) scale(1) } 50% { transform: translateY(-8px) scale(1.12) } }
 @media (max-width: 600px) { .circle-wrap { --s: calc(100vw - 72px); width: 100%; } .family-circle .sector-label { padding: 1px 8px; font-size: 11px; } .family-circle .person figcaption { font-size: 10px; } .circle-wrap .deco, .circle-wrap .sparkle { display: none; } }
 @media (prefers-color-scheme: dark) { .family-circle { box-shadow: 0 0 0 10px var(--card), 0 0 0 14px #6b5a20; } .family-circle .person figcaption { color: #2f3b3d; } }
+.family-circle .person.baby img { border-color: #ffd6e7; }
