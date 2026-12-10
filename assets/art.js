@@ -75,6 +75,10 @@
       '<path d="M24 8 37 13v9c0 9-6 15-13 18-7-3-13-9-13-18v-9Z" fill="#4f94d4"/>' +
       '<path d="M24 12 33 15.5v6.5c0 6.5-4 11-9 13.5-5-2.5-9-7-9-13.5v-6.5Z" fill="#e8f5ff"/>' +
       '<path d="M24 31c-3-3-7-5-5-8 1-2 4-2 5 1 1-3 4-3 5-1 2 3-2 5-5 8Z" fill="#f07a7a"/></svg>',
+    "全部":
+      '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff4cc"/>' +
+      '<path d="M24 9l4.4 9 9.9 1.4-7.2 7 1.7 9.8L24 31.6l-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4Z" fill="#ffc93c" stroke="#f0a92b" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<circle cx="20.5" cy="23" r="1.3" fill="#4a3426"/><circle cx="27.5" cy="23" r="1.3" fill="#4a3426"/><path d="M21.5 26.5q2.5 2 5 0" stroke="#4a3426" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>',
     "日常":
       '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#dff4e8"/>' +
       '<path d="M10 23 24 11l14 12" fill="none" stroke="#7cc6a4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +

@@ -7,25 +7,30 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="index.html"><span class="logo" data-art="日常"></span><span>秦奶奶家<small>FAMILY CLUB</small></span></a>
+      <nav>
+        <a href="index.html">首頁</a>
+        <a href="trips.html" aria-current="page">家庭旅遊</a>
+        <a href="gatherings.html">家庭聚會</a>
+        <a href="activities.html">活動紀錄</a>
+      </nav>
+    </div>
+  </div>
   <header>
     <div class="hero small">
       <span class="art" data-art="旅遊"></span>
       <div class="text"><h1>家庭旅遊</h1><p>每一趟旅行的計畫、行程和照片。</p></div>
     </div>
-    <nav>
-      <a href="index.html">首頁</a>
-      <a href="trips.html" aria-current="page">家庭旅遊</a>
-      <a href="gatherings.html">家庭聚會</a>
-      <a href="activities.html">活動紀錄</a>
-    </nav>
   </header>
   <main>
     <section>
-      <h2>旅遊計畫與相簿</h2>
+      <div class="sec-head"><h2>旅遊計畫與相簿</h2></div>
       <ul class="trip-list" id="trips"></ul>
     </section>
     <section>
-      <h2>其他旅遊紀錄</h2>
+      <div class="sec-head"><h2>其他旅遊紀錄</h2><a class="all" href="activities.html#旅遊">查看全部 →</a></div>
       <ul class="mini-list" id="other-trips"></ul>
     </section>
   </main>
