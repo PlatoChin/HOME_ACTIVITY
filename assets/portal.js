@@ -21,7 +21,7 @@
     var d = a.date.split("-");
     var meta = [a.place, a.people].filter(Boolean).map(esc).join(" · ");
     var title = a.link
-      ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title) + "</a>"
+      ? '<a href="' + esc(a.link) + '"' + (/^https?:/.test(a.link) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(a.title) + "</a>"
       : esc(a.title);
     return (
       '<li class="item" data-type="' + esc(t) + '">' +
