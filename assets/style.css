@@ -286,7 +286,7 @@ ol.days { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .family-photo { margin: 0; padding: 14px 14px 0; background: var(--card); border-radius: 28px; box-shadow: var(--shadow); border-bottom: 6px solid var(--yellow); max-width: 720px; margin-inline: auto; }
 .family-photo img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .family-photo figcaption { text-align: center; font-weight: 700; color: var(--muted); padding: 10px 0 12px; }
-.members { max-width: 720px; margin: 18px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.members { max-width: 720px; margin: 18px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; }
 .members .fam { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 12px 16px; border-top: 5px solid var(--accent); }
 .members h3 { margin: 0 0 6px; font-size: 1rem; color: var(--accent-dark); }
 .members p { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
