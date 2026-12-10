@@ -49,7 +49,7 @@
       </a>
     </section>
     <section>
-      <div class="sec-head"><h2>我們這一家</h2></div>
+      <div class="sec-head"><h2>我們這一家 <span class="h-emoji" aria-hidden="true">🏠</span></h2></div>
       <!-- 家庭合照：換照片時替換 photos/family/qin-family.jpg -->
       <figure class="family-photo">
         <img src="photos/family/qin-family.jpg" width="612" height="567" alt="秦奶奶家全家福，十三位家人穿著白色 T 恤合照" loading="lazy">
@@ -58,30 +58,42 @@
           <span class="rows"><span class="row"><b>後排（左到右）</b>秦斌洛、秦海祥、夏睿祥、秦敏馨、秦海龍、秦斌洋</span><span class="row"><b>中排（左到右）</b>秦鈺淳、許淑霞、秦奶奶（吳雪卿）、薛麗娥、秦于珮</span><span class="row"><b>前排（左到右）</b>王秉弘、王禾希</span></span>
         </figcaption>
       </figure>
-      <!-- 家庭成員：大頭照從全家福裁切，在 photos/family/faces/；沒有照片的人顯示名字第一個字 -->
-      <div class="members">
-        <div class="fam"><h3>奶奶</h3><div class="people">
-          <figure class="person"><img src="photos/family/faces/xueqing.jpg" alt="吳雪卿" loading="lazy"><figcaption>吳雪卿</figcaption></figure>
-        </div></div>
-        <div class="fam"><h3>大舅家</h3><div class="people">
-          <figure class="person"><img src="photos/family/faces/hailong.jpg" alt="秦海龍" loading="lazy"><figcaption>秦海龍</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/lie.jpg" alt="薛麗娥" loading="lazy"><figcaption>薛麗娥</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/yuchun.jpg" alt="秦鈺淳" loading="lazy"><figcaption>秦鈺淳</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/junxiang.jpg" alt="邱筠翔" loading="lazy"><figcaption>邱筠翔</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/peipei.jpg" alt="秦于珮" loading="lazy"><figcaption>秦于珮</figcaption></figure>
-        </div></div>
-        <div class="fam"><h3>姑姑家</h3><div class="people">
-          <figure class="person"><img src="photos/family/faces/minxin.jpg" alt="秦敏馨" loading="lazy"><figcaption>秦敏馨</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/ruixiang.jpg" alt="夏睿祥" loading="lazy"><figcaption>夏睿祥</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/hexi.jpg" alt="王禾希" loading="lazy"><figcaption>王禾希</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/binghong.jpg" alt="王秉弘" loading="lazy"><figcaption>王秉弘</figcaption></figure>
-        </div></div>
-        <div class="fam"><h3>小舅家</h3><div class="people">
-          <figure class="person"><img src="photos/family/faces/haixiang.jpg" alt="秦海祥" loading="lazy"><figcaption>秦海祥</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/shuxia.jpg" alt="許淑霞" loading="lazy"><figcaption>許淑霞</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/binyang.jpg" alt="秦斌洋" loading="lazy"><figcaption>秦斌洋</figcaption></figure>
-          <figure class="person"><img src="photos/family/faces/binluo.jpg" alt="秦斌洛" loading="lazy"><figcaption>秦斌洛</figcaption></figure>
-        </div></div>
+      <!-- 家族樹：秦奶奶在中間，各家圍著她。大頭照從全家福裁切，在 photos/family/faces/ -->
+      <div class="tree">
+        <div class="root">
+          <span class="crown" aria-hidden="true">👑</span>
+          <img src="photos/family/faces/xueqing.jpg" alt="秦奶奶 吳雪卿">
+          <strong>秦奶奶</strong><span class="sub">吳雪卿</span>
+          <span class="float f1" aria-hidden="true">♥</span><span class="float f2" aria-hidden="true">✿</span><span class="float f3" aria-hidden="true">♥</span>
+        </div>
+        <div class="branch daju">
+          <h3><span aria-hidden="true">🏡</span>大舅家</h3>
+          <div class="people">
+            <figure class="person"><img src="photos/family/faces/hailong.jpg" alt="秦海龍" loading="lazy"><figcaption>秦海龍</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/lie.jpg" alt="薛麗娥" loading="lazy"><figcaption>薛麗娥</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/yuchun.jpg" alt="秦鈺淳" loading="lazy"><figcaption>秦鈺淳</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/junxiang.jpg" alt="邱筠翔" loading="lazy"><figcaption>邱筠翔</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/peipei.jpg" alt="秦于珮" loading="lazy"><figcaption>秦于珮</figcaption></figure>
+          </div>
+        </div>
+        <div class="branch gugu">
+          <h3><span aria-hidden="true">🌷</span>姑姑家</h3>
+          <div class="people">
+            <figure class="person"><img src="photos/family/faces/minxin.jpg" alt="秦敏馨" loading="lazy"><figcaption>秦敏馨</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/ruixiang.jpg" alt="夏睿祥" loading="lazy"><figcaption>夏睿祥</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/hexi.jpg" alt="王禾希" loading="lazy"><figcaption>王禾希</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/binghong.jpg" alt="王秉弘" loading="lazy"><figcaption>王秉弘</figcaption></figure>
+          </div>
+        </div>
+        <div class="branch xiao">
+          <h3><span aria-hidden="true">🌟</span>小舅家</h3>
+          <div class="people">
+            <figure class="person"><img src="photos/family/faces/haixiang.jpg" alt="秦海祥" loading="lazy"><figcaption>秦海祥</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/shuxia.jpg" alt="許淑霞" loading="lazy"><figcaption>許淑霞</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/binyang.jpg" alt="秦斌洋" loading="lazy"><figcaption>秦斌洋</figcaption></figure>
+            <figure class="person"><img src="photos/family/faces/binluo.jpg" alt="秦斌洛" loading="lazy"><figcaption>秦斌洛</figcaption></figure>
+          </div>
+        </div>
       </div>
     </section>
     <section>

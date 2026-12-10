@@ -286,14 +286,52 @@ ol.days { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .family-photo { margin: 0; padding: 14px 14px 0; background: var(--card); border-radius: 28px; box-shadow: var(--shadow); border-bottom: 6px solid var(--yellow); max-width: 720px; margin-inline: auto; }
 .family-photo img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .family-photo figcaption { text-align: center; font-weight: 700; color: var(--muted); padding: 10px 0 12px; }
-.members { max-width: 1000px; margin: 22px auto 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
-.members .fam { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 14px 18px; border-left: 6px solid var(--accent); }
-.members h3 { margin: 0 0 10px; font-size: 1.05rem; color: var(--accent-dark); }
-.members .people { display: flex; flex-wrap: wrap; gap: 14px 18px; }
-.person { margin: 0; width: 84px; text-align: center; }
-.person img, .person .initial { display: block; width: 76px; height: 76px; margin: 0 auto 6px; border-radius: 50%; object-fit: cover; border: 3px solid var(--yellow); box-shadow: var(--shadow); }
-.person .initial { display: grid; place-content: center; background: var(--accent-soft); color: var(--accent-dark); font-weight: 900; font-size: 1.6rem; }
-.person figcaption { font-weight: 700; font-size: .92rem; }
 .family-photo .rows { display: block; margin-top: 6px; font-weight: 500; color: var(--text); font-size: .92rem; }
 .family-photo .row { display: block; }
 .family-photo .row b { color: var(--accent-dark); margin-right: 8px; }
+
+/* 可愛點綴：背景小圓點、標題 emoji */
+body { background: radial-gradient(circle at 1px 1px, rgba(20,177,168,.10) 1.5px, transparent 0) 0 0 / 26px 26px, var(--bg); }
+.h-emoji { display: inline-block; font-size: 1.1rem; animation: bob 2.6s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+
+/* 全家福：拍立得風格 */
+.family-photo { transform: rotate(-1.2deg); transition: transform .25s; position: relative; }
+.family-photo:hover { transform: rotate(0) scale(1.01); }
+.family-photo::before { content: ""; position: absolute; top: -12px; left: 50%; width: 110px; height: 26px; transform: translateX(-50%) rotate(2deg); background: rgba(255,201,60,.75); border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+
+/* 家族樹：秦奶奶在中間 */
+.tree { position: relative; max-width: 1040px; margin: 30px auto 0; padding-top: 22px; display: grid; gap: 22px 26px;
+  grid-template-columns: 1fr 240px 1fr; grid-template-areas: "daju root gugu" "xiao xiao xiao"; align-items: center; }
+.tree::before { content: ""; position: absolute; left: 50%; top: 120px; bottom: 70px; width: 0; border-left: 3px dashed rgba(20,177,168,.35); }
+.tree::after { content: ""; position: absolute; left: 8%; right: 8%; top: 140px; border-top: 3px dashed rgba(20,177,168,.35); }
+.root { grid-area: root; position: relative; z-index: 1; text-align: center; padding: 26px 10px 18px; border-radius: 50%;
+  background: radial-gradient(circle, #fff7d6 0 55%, rgba(255,201,60,.0) 72%); }
+.root img { display: block; width: 150px; height: 150px; margin: 0 auto 8px; border-radius: 50%; object-fit: cover;
+  border: 6px solid var(--yellow); box-shadow: 0 0 0 8px #fff, 0 10px 30px rgba(255,160,40,.35); }
+.root strong { display: block; font-size: 1.5rem; font-weight: 900; color: var(--coral); letter-spacing: .1em; }
+.root .sub { display: inline-block; margin-top: 2px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: var(--shadow); font-size: .9rem; font-weight: 700; color: var(--muted); }
+.root .crown { position: absolute; top: -2px; left: 50%; transform: translateX(-50%) rotate(-8deg); font-size: 2.2rem; animation: bob 2.4s ease-in-out infinite; }
+.root .float { position: absolute; color: #ff8fb1; font-size: 1.3rem; animation: floaty 3.2s ease-in-out infinite; }
+.root .f1 { left: 14px; top: 46px; } .root .f2 { right: 10px; top: 70px; color: var(--yellow); animation-delay: .8s; } .root .f3 { right: 30px; bottom: 60px; font-size: 1rem; animation-delay: 1.6s; }
+@keyframes floaty { 0%,100% { transform: translateY(0) scale(1); opacity: .9 } 50% { transform: translateY(-8px) scale(1.15); opacity: 1 } }
+
+.branch { position: relative; z-index: 1; border-radius: 30px; padding: 16px 18px 18px; box-shadow: var(--shadow); background: var(--card); border: 3px solid transparent; }
+.branch.daju { grid-area: daju; background: linear-gradient(160deg, #fff1ec, var(--card) 60%); border-color: #ffd2c4; }
+.branch.gugu { grid-area: gugu; background: linear-gradient(200deg, #ffeef5, var(--card) 60%); border-color: #ffc9de; }
+.branch.xiao { grid-area: xiao; justify-self: center; width: min(100%, 520px); background: linear-gradient(0deg, #eaf5ff, var(--card) 70%); border-color: #c4e2fb; }
+.branch h3 { margin: -32px auto 12px; width: max-content; padding: 4px 16px; border-radius: 999px; font-size: 1.05rem; font-weight: 900; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.1); }
+.branch h3 span { margin-right: 6px; }
+.branch.daju h3 { background: var(--coral); } .branch.gugu h3 { background: var(--t-生日); } .branch.xiao h3 { background: var(--t-旅遊); }
+.branch .people { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+.person { margin: 0; width: 84px; text-align: center; }
+.person img { display: block; width: 74px; height: 74px; margin: 0 auto 6px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 4px 12px rgba(20,80,80,.18); transition: transform .2s; }
+.person:hover img { transform: rotate(-6deg) scale(1.08); }
+.person figcaption { font-weight: 700; font-size: .92rem; }
+@media (prefers-color-scheme: dark) { .branch.daju, .branch.gugu, .branch.xiao { background: var(--card); } .root { background: none; } }
+
+@media (max-width: 820px) {
+  .tree { grid-template-columns: 1fr; grid-template-areas: "root" "daju" "gugu" "xiao"; gap: 34px; }
+  .tree::after { display: none; }
+  .tree::before { top: 40px; bottom: 40px; }
+}
