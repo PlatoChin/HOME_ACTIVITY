@@ -432,5 +432,14 @@ window.FAMILY_ACTIVITIES = [
     people: "全家",
     note: "慶祝姑姑、夏爸、翔翔生日，星期六下午五點。",
     link: ""
+  },
+  {
+    date: "2027-04-12",
+    title: "大舅、大舅媽重慶七日遊（計畫中）",
+    type: "旅遊",
+    place: "重慶、大足、武隆、彭水、黔江",
+    people: "大舅、大舅媽",
+    note: "請當地導遊包車，暫定 4/12～4/18。",
+    link: "trip.html?id=2027-chongqing"
   }
 ];

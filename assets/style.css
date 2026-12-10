@@ -183,3 +183,64 @@ code { background: var(--line); padding: 1px 5px; border-radius: 4px; }
   .count { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* 家庭旅遊 */
+.portal-link.travel { background: linear-gradient(135deg, #7fc4f0, #4f94d4 55%, #6b7fd6); box-shadow: 0 10px 24px rgba(79, 148, 212, .35); }
+.badge { color: #fff; background: var(--t-旅遊); border-radius: 999px; padding: 0 9px; font-size: .78rem; font-weight: 700; margin-left: 8px; }
+.badge.done { background: var(--t-日常); }
+.trip-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.trip-card {
+  display: grid; grid-template-columns: 160px 1fr; gap: 16px; background: var(--card); border-radius: 22px;
+  box-shadow: var(--shadow); color: inherit; text-decoration: none; overflow: hidden; transition: transform .15s;
+  border-left: 6px solid var(--t-旅遊);
+}
+.trip-card:hover { transform: translateY(-3px); }
+.cover { background: linear-gradient(135deg, #dcefff, #e8f5ff); display: grid; place-items: center; min-height: 130px; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.trip-card .body { padding: 14px 16px 14px 0; min-width: 0; }
+.trip-card h3, .trip-head h2.plain { margin: 2px 0; font-size: 1.15rem; color: var(--t-旅遊); }
+.when { margin: 0; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.trip-card .meta, .trip-head .meta { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+.trip-card .note, .trip-head .note { margin: 6px 0 0; }
+.trip-card .more { margin: 6px 0 0; color: var(--accent); font-weight: 700; font-size: .9rem; }
+.mini-list { list-style: none; padding: 0; margin: 0; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+.mini-list li { display: flex; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.mini-list li:last-child { border-bottom: 0; }
+.mini-list time { color: var(--muted); font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+.mini-list small { color: var(--muted); }
+
+.trip-head { margin-top: 20px; display: grid; grid-template-columns: 200px 1fr; gap: 18px; background: var(--card); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; }
+.trip-head > div:last-child { padding: 18px 20px 18px 0; }
+.trip-head h2.plain { font-size: 1.5rem; display: block; }
+.trip-head h2.plain::before { display: none; }
+.tips { margin: 0; padding: 14px 18px 14px 36px; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); }
+.tips li { margin: 4px 0; }
+ol.days { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.day { display: flex; gap: 14px; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 16px; border-left: 6px solid var(--t-旅遊); }
+.day .num { flex: 0 0 74px; text-align: center; }
+.day .num strong { display: block; color: var(--t-旅遊); font-size: 1.1rem; }
+.day .num span { color: var(--muted); font-size: .8rem; }
+.day .body { min-width: 0; flex: 1; }
+.day h3 { margin: 0 0 4px; font-size: 1.08rem; }
+.spots { margin: 0; padding-left: 20px; }
+.day .note { margin: 6px 0 0; font-size: .95rem; }
+.day .meta { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.gallery.small { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); margin-top: 8px; }
+.thumb { padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; aspect-ratio: 4 / 3; background: var(--line); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lightbox { border: 0; padding: 12px; border-radius: 20px; background: #1d1612; color: #fff; max-width: min(960px, calc(100vw - 24px)); }
+.lightbox::backdrop { background: rgba(0, 0, 0, .75); }
+.lightbox figure { margin: 0; }
+.lightbox img { display: block; max-width: 100%; max-height: 75vh; margin: 0 auto; border-radius: 12px; }
+.lightbox figcaption { text-align: center; padding: 8px 0 4px; }
+.lightbox .actions { display: flex; justify-content: center; gap: 10px; }
+.lightbox button { font: inherit; font-weight: 700; color: #fff; background: rgba(255,255,255,.15); border: 0; border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+footer a { color: var(--accent); }
+@media (max-width: 600px) {
+  .trip-card, .trip-head { grid-template-columns: 1fr; }
+  .trip-card .body, .trip-head > div:last-child { padding: 0 16px 14px; }
+  .cover { min-height: 110px; }
+  .day { flex-direction: column; gap: 6px; }
+  .day .num { text-align: left; display: flex; gap: 10px; align-items: baseline; flex-basis: auto; }
+}
