@@ -1,5 +1,12 @@
 # LINE 家庭小幫手
 
+## 建立 LINE 官方帳號（第一次設定）
+1. 打開 https://manager.line.biz/ ，用你的 LINE 帳號登入，點「建立新帳號」，名稱填「秦家小幫手」。
+2. 進到帳號管理頁 → 右上「設定」→ 左側「Messaging API」→「啟用 Messaging API」，選或建立一個 Provider。
+3. 到 https://developers.line.biz/console/ 找到這個 channel：
+   - Messaging API 分頁：按「Issue」產生 Channel access token，並用手機掃 QR code 加小助理好友。
+   - Basic settings 分頁最下方：複製 Your user ID（U 開頭）。
+
 ## 每日提醒（已上線）
 GitHub Actions 每天台北時間 8:00 執行 `scripts/line-reminder.mjs`，在聚會、旅遊前 3 天、前 1 天、當天，以及家人生日前 3 天和當天推播。
 需要 repo Secrets：`LINE_CHANNEL_ACCESS_TOKEN`、`LINE_USER_ID`。到 Actions →「LINE 家庭小幫手」→ Run workflow 可傳測試訊息。
