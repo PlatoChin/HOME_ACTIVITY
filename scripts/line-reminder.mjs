@@ -69,7 +69,7 @@ export function buildMessage(activities, today) {
   }
 
   if (!lines.length) return null;
-  return `🏠 秦家小幫手提醒\n\n${lines.join("\n\n")}\n\n家庭活動：${SITE}activities.html`;
+  return `🏠 秦家小暖暖提醒\n\n${lines.join("\n\n")}\n\n家庭活動：${SITE}activities.html`;
 }
 
 async function push(token, to, text) {
@@ -85,7 +85,7 @@ async function main() {
   const today = process.env.TODAY || taipeiToday();
   let text = buildMessage(loadActivities(), today);
   if (!text && process.env.FORCE_TEST === "1") {
-    text = `🏠 秦家小幫手測試訊息\n\n設定成功！之後有家庭聚會或家人生日時，會在這裡提醒你。\n${SITE}`;
+    text = `🏠 秦家小暖暖測試訊息\n\n設定成功！之後有家庭聚會或家人生日時，會在這裡提醒你。\n${SITE}`;
   }
   if (!text) {
     console.log(`${today}：沒有需要提醒的活動。`);
