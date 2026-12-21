@@ -1,0 +1,194 @@
+/**
+ * LINE 家庭小幫手（雙向版）— Google Apps Script
+ *
+ * 功能：
+ *   - 收到 LINE 訊息就記到這個試算表的「LINE 訊息」工作表（Claude 需要時可讀）。
+ *   - 回覆指令：「近期活動」「生日」「說明」。
+ *   - 其他訊息：有設定 ANTHROPIC_API_KEY 時由 Claude AI 回答；沒設定時回「已記下」。
+ *   - 語音：直接用手機鍵盤的麥克風說話，就會變成文字送出。
+ *
+ * 設定（專案設定 → 指令碼屬性，不要寫在程式裡）：
+ *   LINE_CHANNEL_ACCESS_TOKEN  Messaging API channel 的 access token
+ *   LINE_USER_ID               家人的 user ID（U 開頭），只處理這些人傳的訊息，可用逗號分隔
+ *   USER_NAMES                 （選用）user ID 對應的稱呼，例如 Uaaa:大舅,Ubbb:奶奶
+ *   ANTHROPIC_API_KEY          （選用）Anthropic API 金鑰，設定後開啟 AI 回覆
+ */
+
+var SITE = 'https://platochin.github.io/HOME_ACTIVITY/';
+var LOG_SHEET = 'LINE 訊息';
+var CLAUDE_MODEL = 'claude-opus-5-5';
+var HISTORY_ROWS = 20; // AI 回覆時參考最近幾則對話
+
+function doPost(e) {
+  var props = PropertiesService.getScriptProperties();
+  var allowed = (props.getProperty('LINE_USER_ID') || '').split(',').map(function (s) { return s.trim(); });
+  var body = JSON.parse(e.postData.contents || '{}');
+
+  (body.events || []).forEach(function (ev) {
+    var userId = ev.source && ev.source.userId;
+    if (ev.type !== 'message') return;
+    if (allowed.indexOf(userId) === -1) {
+      // 還不在家人名單：回覆他的代碼，讓大舅加進 LINE_USER_ID
+      reply_(ev.replyToken, '您好！我是秦家小幫手 🏠\n請把下面這串代碼傳給大舅，他設定好之後我就能幫您了：\n' + userId);
+      return;
+    }
+
+    var text = ev.message.type === 'text' ? ev.message.text : '[' + ev.message.type + ']';
+    var history = recentHistory_(userId);
+    logMessage_(userId, 'user', text);
+    var answer = answer_(text, history, nameOf_(userId));
+    logMessage_(userId, 'assistant', answer);
+    reply_(ev.replyToken, answer);
+  });
+
+  return ContentService.createTextOutput('OK');
+}
+
+function nameOf_(userId) {
+  var map = PropertiesService.getScriptProperties().getProperty('USER_NAMES') || '';
+  var found = '';
+  map.split(',').forEach(function (pair) {
+    var i = pair.indexOf(':');
+    if (i > 0 && pair.slice(0, i).trim() === userId) found = pair.slice(i + 1).trim();
+  });
+  return found;
+}
+
+function answer_(text, history, name) {
+  var t = (text || '').trim();
+  var hasAi = !!PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
+  if (/^(說明|help|\?|？)$/i.test(t)) {
+    return '我是秦家小幫手 🏠\n\n・傳「近期活動」：看接下來 60 天的家庭活動\n・傳「生日」：看接下來 60 天的家人生日\n' +
+      (hasAi ? '・其他問題直接問我，我會用 AI 回答\n・想用說的：按手機鍵盤上的麥克風，講完再送出' : '・其他訊息我會記下來，之後 Claude 可以讀到');
+  }
+  if (/^近期(活動)?$|^(家庭)?活動$|^聚會$/.test(t)) return upcoming_(false);
+  if (/^(生日|壽星)$/.test(t)) return upcoming_(true);
+  if (hasAi && t.charAt(0) !== '[') return askClaude_(t, history, name);
+  if (t.charAt(0) === '[') return '目前只看得懂文字。想用說的，請按手機鍵盤上的麥克風，講完再送出 🎤';
+  return '收到，已記下 📝（傳「說明」看我會做什麼）';
+}
+
+function askClaude_(text, history, name) {
+  var key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
+  var today = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd EEEE');
+  var system =
+    '你是「秦家小幫手」，住在 LINE 裡的家庭 AI 小助理，用台灣繁體中文回答，口氣親切。' +
+    '家裡的稱呼（從孫輩角度）：奶奶是吳雪卿；大舅是秦海龍（Plato）、大舅媽；姑姑、夏爸；小舅、小舅媽；孫輩有鈺淳、珮珮、筠翔、禾希、秉弘、洋洋、斌，曾孫樂樂。' +
+    '現在跟你說話的是：' + (name || '家人') + '。' +
+    (name === '奶奶'
+      ? '奶奶年紀大，請用很簡單、溫暖的短句，一次只講一件事，像孫子跟奶奶說話；需要她操作手機時，一步一步說，每步一行。奶奶的手機是 Android，用 Gboard 鍵盤；教她用說的打字時，步驟是：1. 點一下 LINE 下面打字的地方 2. 按鍵盤右上角的麥克風 3. 對著手機說話 4. 說完按綠色的送出箭頭。'
+      : '') +
+    '使用者多半用語音輸入，文字可能有錯字或同音字，請猜出原意。回答要短，適合在手機上讀，不用 Markdown 符號、標題或表格。' +
+    '遇到可疑訊息（中獎、帳號停用、要求點連結或給驗證碼、匯款）時，提醒可能是詐騙，並建議撥 165 反詐騙專線查證。' +
+    '今天是 ' + today + '（台北時間）。\n\n家庭近期活動與生日：\n' + upcoming_(false) + '\n' + upcoming_(true);
+
+  var messages = history.concat([{ role: 'user', content: text }]);
+  var res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: {
+      'x-api-key': key,
+      'anthropic-version': '2026-10-21',
+      'anthropic-beta': 'server-side-fallback-2026-07-01'
+    },
+    payload: JSON.stringify({
+      model: CLAUDE_MODEL,
+      max_tokens: 16000,
+      output_config: { effort: 'medium' },
+      fallbacks: 'default', // 主模型婉拒時，由伺服器自動改用其他模型回答
+      system: system,
+      messages: messages
+    }),
+    muteHttpExceptions: true
+  });
+
+  if (res.getResponseCode() !== 200) {
+    console.error('Claude API error ' + res.getResponseCode() + ': ' + res.getContentText());
+    return '抱歉，AI 暫時無法回答，請稍後再試 🙏';
+  }
+  var data = JSON.parse(res.getContentText());
+  if (data.stop_reason === 'refusal') return '這個問題我沒辦法回答，換個方式問問看？';
+  var out = (data.content || [])
+    .filter(function (b) { return b.type === 'text'; })
+    .map(function (b) { return b.text; })
+    .join('\n').trim();
+  return (out || '嗯…我想不到怎麼回答，換個方式問問看？').slice(0, 4900); // LINE 單則上限 5000 字
+}
+
+// 讀這個人最近的對話，給 AI 當上下文（user/assistant 必須交替，且從 user 開始）
+function recentHistory_(userId) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LOG_SHEET);
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  var n = Math.min(sheet.getLastRow() - 1, 200);
+  var rows = sheet.getRange(sheet.getLastRow() - n + 1, 1, n, 4).getValues()
+    .filter(function (r) { return r[1] === userId && (r[2] === 'user' || r[2] === 'assistant') && r[3]; })
+    .slice(-HISTORY_ROWS);
+  var msgs = [];
+  rows.forEach(function (r) {
+    var last = msgs[msgs.length - 1];
+    if (last && last.role === r[2]) last.content += '\n' + r[3];
+    else msgs.push({ role: r[2], content: String(r[3]) });
+  });
+  while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+  if (msgs.length && msgs[msgs.length - 1].role === 'user') msgs.pop(); // 接著要加入新的 user 訊息
+  return msgs;
+}
+
+function upcoming_(birthdaysOnly) {
+  var acts = loadActivities_();
+  var tz = 'Asia/Taipei';
+  var today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+  var year = Number(today.slice(0, 4));
+  var limit = addDays_(today, 60);
+  var items = [];
+  var seen = {};
+
+  acts.forEach(function (a) {
+    if (!a.date) return;
+    if (a.type === '生日') {
+      if (seen[a.title]) return;
+      var d = year + a.date.slice(4);
+      if (d < today) d = (year + 1) + a.date.slice(4);
+      if (d <= limit) { seen[a.title] = true; items.push({ date: d, text: '🎂 ' + a.title }); }
+    } else if (!birthdaysOnly && a.date >= today && a.date <= limit) {
+      items.push({ date: a.date, text: (a.type === '聚會' ? '🍽️ ' : a.type === '旅遊' ? '✈️ ' : '📅 ') + a.title + (a.place ? '（' + a.place + '）' : '') });
+    }
+  });
+
+  if (!items.length) return birthdaysOnly ? '接下來 60 天沒有家人生日。' : '接下來 60 天還沒有排家庭活動。\n' + SITE;
+  items.sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+  return items.map(function (i) { return Number(i.date.slice(5, 7)) + '/' + Number(i.date.slice(8)) + ' ' + i.text; }).join('\n') +
+    '\n\n' + SITE + 'activities.html';
+}
+
+function loadActivities_() {
+  var src = UrlFetchApp.fetch(SITE + 'assets/activities.js').getContentText();
+  var window = {};
+  // activities.js 是我們自己網站的資料檔，內容只有 window.FAMILY_ACTIVITIES = [...]
+  new Function('window', src)(window);
+  return window.FAMILY_ACTIVITIES || [];
+}
+
+function addDays_(ymd, n) {
+  var d = new Date(ymd + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function logMessage_(userId, role, text) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(LOG_SHEET) || ss.insertSheet(LOG_SHEET);
+  if (sheet.getLastRow() === 0) sheet.appendRow(['時間（台北）', 'user ID', '誰說的', '訊息']);
+  sheet.appendRow([Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm:ss'), userId, role, text]);
+}
+
+function reply_(replyToken, text) {
+  var token = PropertiesService.getScriptProperties().getProperty('LINE_CHANNEL_ACCESS_TOKEN');
+  UrlFetchApp.fetch('https://api.line.me/v2/bot/message/reply', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + token },
+    payload: JSON.stringify({ replyToken: replyToken, messages: [{ type: 'text', text: text }] }),
+    muteHttpExceptions: true
+  });
+}
