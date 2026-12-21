@@ -16,7 +16,7 @@
 
 var SITE = 'https://platochin.github.io/HOME_ACTIVITY/';
 var LOG_SHEET = 'LINE 訊息';
-var CLAUDE_MODEL = 'claude-opus-5-5';
+var CLAUDE_MODEL = 'claude-haiku-5-5'; // 便宜快速，家庭聊天夠用
 var HISTORY_ROWS = 20; // AI 回覆時參考最近幾則對話
 
 function doPost(e) {
@@ -88,14 +88,12 @@ function askClaude_(text, history, name) {
     contentType: 'application/json',
     headers: {
       'x-api-key': key,
-      'anthropic-version': '2026-10-21',
-      'anthropic-beta': 'server-side-fallback-2026-07-01'
+      'anthropic-version': '2026-10-21'
     },
     payload: JSON.stringify({
       model: CLAUDE_MODEL,
       max_tokens: 16000,
       output_config: { effort: 'medium' },
-      fallbacks: 'default', // 主模型婉拒時，由伺服器自動改用其他模型回答
       system: system,
       messages: messages
     }),
