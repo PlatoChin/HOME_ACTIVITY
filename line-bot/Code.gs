@@ -29,7 +29,7 @@ function doPost(e) {
     if (ev.type !== 'message') return;
     if (allowed.indexOf(userId) === -1) {
       // 還不在家人名單：回覆他的代碼，讓大舅加進 LINE_USER_ID
-      reply_(ev.replyToken, '您好！我是秦家小幫手 🏠\n請把下面這串代碼傳給大舅，他設定好之後我就能幫您了：\n' + userId);
+      reply_(ev.replyToken, '您好！我是秦家小暖暖 🏠\n請把下面這串代碼傳給大舅，他設定好之後我就能幫您了：\n' + userId);
       return;
     }
 
@@ -58,7 +58,7 @@ function answer_(text, history, name) {
   var t = (text || '').trim();
   var hasAi = !!PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
   if (/^(說明|help|\?|？)$/i.test(t)) {
-    return '我是秦家小幫手 🏠\n\n・傳「近期活動」：看接下來 60 天的家庭活動\n・傳「生日」：看接下來 60 天的家人生日\n' +
+    return '我是秦家小暖暖 🏠\n\n・傳「近期活動」：看接下來 60 天的家庭活動\n・傳「生日」：看接下來 60 天的家人生日\n' +
       (hasAi ? '・其他問題直接問我，我會用 AI 回答\n・想用說的：按手機鍵盤上的麥克風，講完再送出' : '・其他訊息我會記下來，之後 Claude 可以讀到');
   }
   if (/^近期(活動)?$|^(家庭)?活動$|^聚會$/.test(t)) return upcoming_(false);
@@ -72,7 +72,7 @@ function askClaude_(text, history, name) {
   var key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
   var today = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd EEEE');
   var system =
-    '你是「秦家小幫手」，住在 LINE 裡的家庭 AI 小助理，用台灣繁體中文回答，口氣親切。' +
+    '你是「秦家小暖暖」，住在 LINE 裡的家庭 AI 小助理，用台灣繁體中文回答，口氣親切。' +
     '家裡的稱呼（從孫輩角度）：奶奶是吳雪卿；大舅是秦海龍（Plato）、大舅媽；姑姑、夏爸；小舅、小舅媽；孫輩有鈺淳、珮珮、筠翔、禾希、秉弘、洋洋、斌，曾孫樂樂。' +
     '現在跟你說話的是：' + (name || '家人') + '。' +
     (name === '奶奶'

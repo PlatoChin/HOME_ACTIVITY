@@ -1,7 +1,7 @@
 # LINE 家庭小幫手
 
 ## 建立 LINE 官方帳號（第一次設定）
-1. 打開 https://manager.line.biz/ ，用你的 LINE 帳號登入，點「建立新帳號」，名稱填「秦家小幫手」。
+1. 打開 https://manager.line.biz/ ，用你的 LINE 帳號登入，點「建立新帳號」，名稱填「秦家小暖暖」。
 2. 進到帳號管理頁 → 右上「設定」→ 左側「Messaging API」→「啟用 Messaging API」，選或建立一個 Provider。
 3. 到 https://developers.line.biz/console/ 找到這個 channel：
    - Messaging API 分頁：按「Issue」產生 Channel access token，並用手機掃 QR code 加小助理好友。
@@ -16,7 +16,7 @@ GitHub Actions 每天台北時間 8:00 執行 `scripts/line-reminder.mjs`，在�
 對話記在你自己的 Google 試算表（不放進這個公開 repo），Claude 需要時可以讀。
 沒設定 `ANTHROPIC_API_KEY` 時，只回覆「近期活動」「生日」「說明」指令。
 
-1. 在 Google 雲端硬碟新增試算表，例如「秦家小幫手訊息」。
+1. 在 Google 雲端硬碟新增試算表，例如「秦家小暖暖訊息」。
 2. 試算表選單：擴充功能 → Apps Script，把 `Code.gs` 的內容整份貼上，儲存。
 3. 左側齒輪「專案設定」→ 指令碼屬性，新增：
    - `LINE_CHANNEL_ACCESS_TOKEN`：LINE channel 的 access token
