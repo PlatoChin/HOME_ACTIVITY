@@ -21,6 +21,13 @@ GitHub Actions 每天台北時間 8:00 執行 `scripts/line-reminder.mjs`，在�
    （按 Verify 可能顯示錯誤，這是 Apps Script 轉址造成的，訊息仍會送達；直接在 LINE 傳「說明」測試。）
 6. 同一頁把「Auto-reply messages」關掉，免得 LINE 官方預設回覆蓋過小幫手。
 
+## 教奶奶用說的（Android / Gboard）
+1. 在小助理的聊天室，點一下下面打字的地方，鍵盤會跳出來。
+2. 按鍵盤右上角的麥克風 🎤。
+3. 對著手機說話，字會自己出現。
+4. 說完按綠色的送出箭頭。
+（看不到麥克風時：手機「設定 → 系統 → 鍵盤 → Gboard → 語音輸入」打開。）
+
 ## 加家人進來（例如奶奶）
 1. 請奶奶用手機掃 LINE Developers → Messaging API 頁的 QR code，加小助理好友。
 2. 奶奶隨便傳一句話，小助理會回一串 U 開頭的代碼。
