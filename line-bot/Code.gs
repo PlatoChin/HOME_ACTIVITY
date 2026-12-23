@@ -34,10 +34,18 @@ function doPost(e) {
     }
 
     var text = ev.message.type === 'text' ? ev.message.text : '[' + ev.message.type + ']';
-    var history = recentHistory_(userId);
-    logMessage_(userId, 'user', text);
-    var answer = answer_(text, history, nameOf_(userId));
-    logMessage_(userId, 'assistant', answer);
+    var answer;
+    try {
+      var history = recentHistory_(userId); // 先讀舊對話，才不會把這則重複算進去
+      logMessage_(userId, 'user', text);
+      answer = answer_(text, history, nameOf_(userId));
+    } catch (err) {
+      // 任何錯誤都要回覆，並記到試算表，方便查原因
+      console.error(err && err.stack || err);
+      try { logMessage_(userId, 'error', String(err && err.message || err)); } catch (e2) {}
+      answer = '抱歉，我剛剛出了點問題，請稍後再試一次 🙏';
+    }
+    try { logMessage_(userId, 'assistant', answer); } catch (e3) {}
     reply_(ev.replyToken, answer);
   });
 
