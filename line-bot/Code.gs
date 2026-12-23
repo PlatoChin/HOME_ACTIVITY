@@ -35,12 +35,15 @@ function doPost(e) {
       return;
     }
 
-    var text = ev.message.type === 'text' ? ev.message.text : '[' + ev.message.type + ']';
+    var text = ev.message.type === 'text' ? ev.message.text
+      : ev.message.type === 'image' ? '[圖片]' : '[' + ev.message.type + ']';
     var answer;
     try {
       var history = recentHistory_(userId); // 先讀舊對話，才不會把這則重複算進去
       logMessage_(userId, 'user', text);
-      answer = answer_(text, history, nameOf_(userId));
+      answer = ev.message.type === 'image'
+        ? answerImage_(ev.message, history, nameOf_(userId))
+        : answer_(text, history, nameOf_(userId));
     } catch (err) {
       // 任何錯誤都要回覆，並記到試算表，方便查原因
       console.error(err && err.stack || err);
@@ -74,8 +77,33 @@ function answer_(text, history, name) {
   if (/^近期(活動)?$|^(家庭)?活動$|^聚會$/.test(t)) return upcoming_(false);
   if (/^(生日|壽星)$/.test(t)) return upcoming_(true);
   if (hasAi && t.charAt(0) !== '[') return askClaude_(t, history, name);
-  if (t.charAt(0) === '[') return '目前只看得懂文字。想用說的，請按手機鍵盤上的麥克風，講完再送出 🎤';
+  if (t.charAt(0) === '[') return '目前看得懂文字和照片。想用說的，請按手機鍵盤上的麥克風，講完再送出 🎤';
   return '收到，已記下 📝（傳「說明」看我會做什麼）';
+}
+
+// 收到照片：從 LINE 下載，交給 AI 看，用文字回答
+function answerImage_(message, history, name) {
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('ANTHROPIC_API_KEY')) return '收到照片了 📷（要開啟 AI 才看得懂照片）';
+  if (message.contentProvider && message.contentProvider.type !== 'line') return '這張照片我打不開，請直接從相簿傳給我 📷';
+
+  var res = UrlFetchApp.fetch('https://api-data.line.me/v2/bot/message/' + message.id + '/content', {
+    headers: { Authorization: 'Bearer ' + props.getProperty('LINE_CHANNEL_ACCESS_TOKEN') },
+    muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 200) {
+    console.error('LINE content error ' + res.getResponseCode() + ': ' + res.getContentText());
+    return '照片下載失敗了，請再傳一次 🙏';
+  }
+  var blob = res.getBlob();
+  var type = blob.getContentType() || 'image/jpeg';
+  if (['image/jpeg', 'image/png', 'image/gif', 'image/webp'].indexOf(type) === -1) type = 'image/jpeg';
+  if (blob.getBytes().length > 3.5 * 1024 * 1024) return '這張照片太大了，請截圖後再傳一次 📷';
+
+  return askClaude_([
+    { type: 'image', source: { type: 'base64', media_type: type, data: Utilities.base64Encode(blob.getBytes()) } },
+    { type: 'text', text: '（家人傳來一張照片）請說明照片裡是什麼、重點寫了什麼。如果是藥品、帳單、通知或日期，把重要內容整理出來，並提醒重要的事要再核對；如果像詐騙訊息就提醒。' }
+  ], history, name);
 }
 
 function askClaude_(text, history, name) {
@@ -88,6 +116,7 @@ function askClaude_(text, history, name) {
     (name === '奶奶'
       ? '奶奶年紀大，請用很簡單、溫暖的短句，一次只講一件事，像孫子跟奶奶說話；需要她操作手機時，一步一步說，每步一行。奶奶的手機是 Android，用 Gboard 鍵盤；教她用說的打字時，步驟是：1. 點一下 LINE 下面打字的地方 2. 按鍵盤右上角的麥克風 3. 對著手機說話 4. 說完按綠色的送出箭頭。'
       : '') +
+    '家人也可能傳照片給你看，看不清楚就直說，不要猜。' +
     '使用者多半用語音輸入，文字可能有錯字或同音字，請猜出原意。回答要短，適合在手機上讀，不用 Markdown 符號、標題或表格。' +
     '遇到可疑訊息（中獎、帳號停用、要求點連結或給驗證碼、匯款）時，提醒可能是詐騙，並建議撥 165 反詐騙專線查證。' +
     '今天是 ' + today + '（台北時間）。\n\n家庭近期活動與生日：\n' + upcoming_(false) + '\n' + upcoming_(true) +
