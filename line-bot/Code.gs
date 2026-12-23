@@ -18,6 +18,8 @@ var SITE = 'https://platochin.github.io/HOME_ACTIVITY/';
 var LOG_SHEET = 'LINE 訊息';
 var CLAUDE_MODEL = 'claude-haiku-5-5'; // 便宜快速，家庭聊天夠用
 var HISTORY_ROWS = 20; // AI 回覆時參考最近幾則對話
+var DATA_PREFIX = '資料'; // 名稱以「資料」開頭的工作表（例如「資料-珮珮班表」），AI 回答時會讀
+var DATA_MAX_CHARS = 30000; // 資料太多時只讀前面這麼多字
 
 function doPost(e) {
   var props = PropertiesService.getScriptProperties();
@@ -88,7 +90,8 @@ function askClaude_(text, history, name) {
       : '') +
     '使用者多半用語音輸入，文字可能有錯字或同音字，請猜出原意。回答要短，適合在手機上讀，不用 Markdown 符號、標題或表格。' +
     '遇到可疑訊息（中獎、帳號停用、要求點連結或給驗證碼、匯款）時，提醒可能是詐騙，並建議撥 165 反詐騙專線查證。' +
-    '今天是 ' + today + '（台北時間）。\n\n家庭近期活動與生日：\n' + upcoming_(false) + '\n' + upcoming_(true);
+    '今天是 ' + today + '（台北時間）。\n\n家庭近期活動與生日：\n' + upcoming_(false) + '\n' + upcoming_(true) +
+    familyData_();
 
   var messages = history.concat([{ role: 'user', content: text }]);
   var res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
@@ -119,6 +122,22 @@ function askClaude_(text, history, name) {
     .map(function (b) { return b.text; })
     .join('\n').trim();
   return (out || '嗯…我想不到怎麼回答，換個方式問問看？').slice(0, 4900); // LINE 單則上限 5000 字
+}
+
+// 讀試算表裡「資料」開頭的工作表，整理成文字給 AI 查（班表、電話簿以外的家庭資料等）
+function familyData_() {
+  var out = '';
+  SpreadsheetApp.getActiveSpreadsheet().getSheets().forEach(function (sh) {
+    var name = sh.getName();
+    if (name.indexOf(DATA_PREFIX) !== 0 || sh.getLastRow() === 0) return;
+    var rows = sh.getDataRange().getDisplayValues()
+      .filter(function (r) { return r.join('').trim() !== ''; })
+      .map(function (r) { return r.join(' | ').replace(/( \| )+$/, ''); });
+    out += '\n\n【' + name + '】\n' + rows.join('\n');
+  });
+  if (!out) return '';
+  if (out.length > DATA_MAX_CHARS) out = out.slice(0, DATA_MAX_CHARS) + '\n（資料太長，後面省略）';
+  return '\n\n以下是家人整理的資料，回答時可以查，找不到就說沒有，不要猜：' + out;
 }
 
 // 讀這個人最近的對話，給 AI 當上下文（user/assistant 必須交替，且從 user 開始）
