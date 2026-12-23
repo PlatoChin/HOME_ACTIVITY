@@ -42,8 +42,8 @@ function doPost(e) {
       var history = recentHistory_(userId); // 先讀舊對話，才不會把這則重複算進去
       logMessage_(userId, 'user', text);
       answer = ev.message.type === 'image'
-        ? answerImage_(ev.message, history, nameOf_(userId))
-        : answer_(text, history, nameOf_(userId));
+        ? answerImage_(ev.message, history, nameOf_(userId), userId)
+        : answer_(text, history, nameOf_(userId), userId);
     } catch (err) {
       // 任何錯誤都要回覆，並記到試算表，方便查原因
       console.error(err && err.stack || err);
@@ -67,7 +67,7 @@ function nameOf_(userId) {
   return found;
 }
 
-function answer_(text, history, name) {
+function answer_(text, history, name, userId) {
   var t = (text || '').trim();
   var hasAi = !!PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
   if (/^(說明|help|\?|？)$/i.test(t)) {
@@ -76,19 +76,35 @@ function answer_(text, history, name) {
   }
   if (/^近期(活動)?$|^(家庭)?活動$|^聚會$/.test(t)) return upcoming_(false);
   if (/^(生日|壽星)$/.test(t)) return upcoming_(true);
+  var save = t.match(/^存(成|為|起來|到)?資料[\s：:]*(.*)$/);
+  if (hasAi && save) return saveImageAsData_(userId, save[2].trim());
   if (hasAi && t.charAt(0) !== '[') return askClaude_(t, history, name);
   if (t.charAt(0) === '[') return '目前看得懂文字和照片。想用說的，請按手機鍵盤上的麥克風，講完再送出 🎤';
   return '收到，已記下 📝（傳「說明」看我會做什麼）';
 }
 
 // 收到照片：從 LINE 下載，交給 AI 看，用文字回答
-function answerImage_(message, history, name) {
+function answerImage_(message, history, name, userId) {
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('ANTHROPIC_API_KEY')) return '收到照片了 📷（要開啟 AI 才看得懂照片）';
   if (message.contentProvider && message.contentProvider.type !== 'line') return '這張照片我打不開，請直接從相簿傳給我 📷';
 
-  var res = UrlFetchApp.fetch('https://api-data.line.me/v2/bot/message/' + message.id + '/content', {
-    headers: { Authorization: 'Bearer ' + props.getProperty('LINE_CHANNEL_ACCESS_TOKEN') },
+  var img = fetchLineImage_(message.id);
+  if (typeof img === 'string') return img; // 錯誤訊息
+  // 記住最後一張照片 6 小時，之後說「存成資料」就能存
+  CacheService.getScriptCache().put('img_' + userId, message.id, 21600);
+
+  var reply = askClaude_([
+    img,
+    { type: 'text', text: '（家人傳來一張照片）請說明照片裡是什麼、重點寫了什麼。如果是藥品、帳單、通知或日期，把重要內容整理出來，並提醒重要的事要再核對；如果像詐騙訊息就提醒。' }
+  ], history, name);
+  return reply + '\n\n（想存起來以後查，回我「存成資料 名稱」，例如：存成資料 珮珮1月班表）';
+}
+
+// 從 LINE 下載照片，回傳 Claude 的 image 區塊；失敗時回傳給使用者看的訊息
+function fetchLineImage_(messageId) {
+  var res = UrlFetchApp.fetch('https://api-data.line.me/v2/bot/message/' + messageId + '/content', {
+    headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('LINE_CHANNEL_ACCESS_TOKEN') },
     muteHttpExceptions: true
   });
   if (res.getResponseCode() !== 200) {
@@ -99,11 +115,73 @@ function answerImage_(message, history, name) {
   var type = blob.getContentType() || 'image/jpeg';
   if (['image/jpeg', 'image/png', 'image/gif', 'image/webp'].indexOf(type) === -1) type = 'image/jpeg';
   if (blob.getBytes().length > 3.5 * 1024 * 1024) return '這張照片太大了，請截圖後再傳一次 📷';
+  return { type: 'image', source: { type: 'base64', media_type: type, data: Utilities.base64Encode(blob.getBytes()) } };
+}
 
-  return askClaude_([
-    { type: 'image', source: { type: 'base64', media_type: type, data: Utilities.base64Encode(blob.getBytes()) } },
-    { type: 'text', text: '（家人傳來一張照片）請說明照片裡是什麼、重點寫了什麼。如果是藥品、帳單、通知或日期，把重要內容整理出來，並提醒重要的事要再核對；如果像詐騙訊息就提醒。' }
-  ], history, name);
+// 「存成資料 名稱」：把最後一張照片整理成表格，存成「資料-名稱」工作表
+function saveImageAsData_(userId, title) {
+  var id = CacheService.getScriptCache().get('img_' + userId);
+  if (!id) return '請先傳照片給我，再說「存成資料 名稱」📷';
+  var img = fetchLineImage_(id);
+  if (typeof img === 'string') return img;
+
+  var res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'x-api-key': PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY'), 'anthropic-version': '2026-10-21' },
+    payload: JSON.stringify({
+      model: CLAUDE_MODEL,
+      max_tokens: 16000,
+      output_config: {
+        effort: 'medium',
+        format: { type: 'json_schema', schema: {
+          type: 'object',
+          properties: {
+            header: { type: 'array', items: { type: 'string' } },
+            rows: { type: 'array', items: { type: 'array', items: { type: 'string' } } }
+          },
+          required: ['header', 'rows'],
+          additionalProperties: false
+        } }
+      },
+      messages: [{ role: 'user', content: [img, { type: 'text', text:
+        '把這張照片的內容整理成一張表格，用台灣繁體中文。header 是欄位名稱，rows 每列一筆，欄位數和 header 一樣。' +
+        '月曆或班表請整理成「日期」「星期」「內容」等欄位，每天一列，日期寫成 YYYY-MM-DD（年份看不出來就用最可能的年份）。' +
+        '照抄看到的文字和數字（例如班別 07-16、休假），看不清楚的格子寫「?」，不要猜。' }] }]
+    }),
+    muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 200) {
+    console.error('Claude API error ' + res.getResponseCode() + ': ' + res.getContentText());
+    return '抱歉，整理照片時出了問題，請稍後再試 🙏';
+  }
+  var data = JSON.parse(res.getContentText());
+  if (data.stop_reason === 'refusal') return '這張照片我沒辦法整理，換一張試試？';
+  var textBlock = (data.content || []).filter(function (b) { return b.type === 'text'; })[0];
+  var table = JSON.parse(textBlock.text);
+  if (!table.header.length || !table.rows.length) return '這張照片我整理不出表格，換一張清楚一點的試試？';
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var base = DATA_PREFIX + '-' + (title || ('照片 ' + Utilities.formatDate(new Date(), 'Asia/Taipei', 'MM-dd HHmm')))
+    .replace(/[\[\]\*\?\/\\:]/g, ' ').trim().slice(0, 80);
+  var sheetName = base, n = 2;
+  while (ss.getSheetByName(sheetName)) sheetName = base + ' (' + (n++) + ')'; // 不覆蓋舊資料
+  var sheet = ss.insertSheet(sheetName);
+
+  var cols = table.header.length;
+  var values = [table.header].concat(table.rows).map(function (r) {
+    var row = r.slice(0, cols).map(String);
+    while (row.length < cols) row.push('');
+    return row;
+  });
+  var range = sheet.getRange(1, 1, values.length, cols);
+  range.setNumberFormat('@'); // 純文字，07-16 這類班別才不會被變成日期
+  range.setValues(values);
+  sheet.setFrozenRows(1);
+
+  var preview = values.slice(1, 4).map(function (r) { return r.join(' | '); }).join('\n');
+  return '已存成「' + sheetName + '」，共 ' + (values.length - 1) + ' 筆 ✅\n\n前幾筆：\n' + preview +
+    '\n\n看照片可能會看錯，請到試算表核對，有錯可以直接改。之後問我就查得到了。';
 }
 
 function askClaude_(text, history, name) {
