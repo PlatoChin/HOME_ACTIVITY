@@ -13,6 +13,7 @@
 | `trip.html?id=...` | 單趟旅遊：行前提醒、每日行程、備案、相簿 |
 | `gatherings.html` | 家庭聚會：即將到來與過去的聚會 |
 | `activities.html` | 活動紀錄：全家所有活動的時間軸 |
+| `album.html` | 活動相簿：每一年的活動，每個活動一張代表照（資料在 `assets/album.js`，照片在 `photos/album/`） |
 
 ### 新增一筆活動
 
