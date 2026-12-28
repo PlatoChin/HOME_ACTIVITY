@@ -17,7 +17,7 @@ window.FAMILY_ACTIVITIES = [
     place: "埃及",
     people: "大舅、大舅媽",
     note: "聊天紀錄開始時已在旅途中，群組分享郵輪房間的毛巾摺鱷魚、大象。",
-    link: ""
+    link: "trip.html?id=2025-egypt"
   },
   {
     date: "2025-10-29",
