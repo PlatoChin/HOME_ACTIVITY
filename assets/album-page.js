@@ -45,7 +45,7 @@
     $("album-t").textContent = e.title;
     $("album-m").textContent = e.year + (isYear(e.year) ? " 年" : "") + (m ? "・" + m : "");
     var a = $("album-all"); a.hidden = !e.drive;
-    if (e.drive) { a.href = "https://drive.google.com/drive/folders/" + e.drive; a.textContent = "看全部 " + e.count + " 張照片 🔒"; }
+    if (e.drive) { a.href = "album-all.html#" + e.drive; a.textContent = "看全部 " + e.count + " 張照片 🔒"; }
     if (!$("album-box").open) $("album-box").showModal();
   }
   $("album-q").addEventListener("input", draw);

@@ -11,7 +11,7 @@ window.FAMILY_ALBUM = [
   {"year": "2026", "date": "2026-11", "title": "台東伯朗大道", "place": "", "photo": "photos/album/285.jpg", "count": 60, "drive": "1doLE10VBi7TToGGAs2jvWFnOPhfqzd6s"},
   {"year": "2026", "date": "2026-11", "title": "水往上流、富里稻草藝術區", "place": "台東花蓮", "photo": "photos/album/286.jpg", "count": 43, "drive": "13m9V0mjkWiJXbaK4ort_J8_bt2xIQrkc"},
   {"year": "2026", "date": "2026-11", "title": "羅東林業文化園區", "place": "宜蘭", "photo": "photos/album/287.jpg", "count": 7, "drive": "14FnlCRbFJuEJZOdyMISCQ_lnt5Kb5THi"},
-  {"year": "2026", "date": "", "title": "生活點滴", "place": "", "photo": "photos/album/288.jpg", "count": 11, "drive": "10YRo8GaOd0QEuSWL9fagdZjnyU3UVdrd"},
+  {"year": "2026", "date": "", "title": "生活點滴", "place": "", "photo": "photos/album/288.jpg", "count": 10, "drive": "10YRo8GaOd0QEuSWL9fagdZjnyU3UVdrd"},
   {"year": "2025", "date": "2025-01", "title": "韓國之旅", "place": "韓國首爾、江原道、京畿道", "photo": "photos/album/270.jpg", "count": 117, "drive": "1IDW1l0JjW8qWpKBt0RDxmFb3J4J--4Tg"},
   {"year": "2025", "date": "2025-03", "title": "彰化出遊", "place": "", "photo": "photos/album/271.jpg", "count": 6, "drive": "19__3_74GNNeqsNJKflSe-LxIqE7KyxcD"},
   {"year": "2025", "date": "2025-04", "title": "參加婚禮", "place": "", "photo": "photos/album/272.jpg", "count": 3, "drive": "1-ZFpdjZXAw3ewx6xmNIhWMF7d0E03ZEf"},
