@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全部照片</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="index.html"><span class="logo" data-art="日常"></span><span>秦奶奶家<small>FAMILY CLUB</small></span></a>
+      <nav>
+        <a href="index.html">首頁</a>
+        <a href="trips.html">家庭旅遊</a>
+        <a href="gatherings.html">家庭聚會</a>
+        <a href="activities.html">活動紀錄</a>
+        <a href="album.html" aria-current="page">活動相簿</a>
+        <a href="https://claude.ai/code/project/chan_01YAfmuYcWU1WDkNjkwFkt8x?overviewDoc=artifact%3A9fb7c634-e9f3-4982-9f8a-720e0d2d7e09" data-private="true" target="_blank" rel="noopener">家庭保險 🔒</a>
+      </nav>
+    </div>
+  </div>
+  <main class="photos-page">
+    <p><a href="album.html">← 回活動相簿</a></p>
+    <h1 id="t">全部照片</h1>
+    <p id="m" class="photos-meta"></p>
+    <section id="lock" hidden>
+      <form id="lock-form" class="lock-form">
+        <label for="pw">家庭密碼</label>
+        <input id="pw" type="password" autocomplete="off" required aria-describedby="lock-msg">
+        <label class="lock-keep"><input id="keep" type="checkbox" checked> 這台裝置記住，下次不用再輸入</label>
+        <button id="lock-go">打開照片</button>
+        <p id="lock-msg" role="status"></p>
+      </form>
+    </section>
+    <section id="photos" hidden>
+      <p id="photo-msg" role="status"></p>
+      <div id="photo-grid" class="photo-grid"></div>
+      <p class="photos-foot"><a id="drive" target="_blank" rel="noopener">到 Google 雲端硬碟看整個資料夾</a><button type="button" id="forget">清除這台裝置記住的密碼</button></p>
+    </section>
+  </main>
+  <script src="assets/art.js"></script>
+  <script src="assets/album.js"></script>
+  <script src="assets/vendor/argon2.umd.min.js"></script>
+  <script src="assets/album-lock.js"></script>
+  <script src="assets/portal.js"></script>
+  <script src="assets/links.js"></script>
+</body>
+</html>

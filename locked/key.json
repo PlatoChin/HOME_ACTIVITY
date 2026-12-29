@@ -1,0 +1,10 @@
+{
+ "v": 1,
+ "kdf": "argon2id",
+ "m": 131072,
+ "t": 6,
+ "p": 1,
+ "salt": "BIt//tgWIbnPeq056xZJ7g==",
+ "iv": "JlZWUHGcnNxpEU6v",
+ "key": "hBHbWGNjyixqx5GJzB7O4b//DqQvvPOagzonYMimtgX/GsEOiTmmHHdmvLqw+t8b"
+}
