@@ -19,7 +19,7 @@ var LOG_SHEET = 'LINE 訊息';
 var CLAUDE_MODEL = 'claude-haiku-5-5'; // 便宜快速，家庭聊天夠用
 var HISTORY_ROWS = 20; // AI 回覆時參考最近幾則對話
 var DATA_PREFIX = '資料'; // 名稱以「資料」開頭的工作表（例如「資料-珮珮班表」），AI 回答時會讀
-var DATA_MAX_CHARS = 30000; // 資料太多時只讀前面這麼多字
+var DATA_MAX_CHARS = 60000; // 每張「資料」工作表最多讀這麼多字（約 270 個活動的相簿清單約 3.3 萬字）
 
 function doPost(e) {
   var props = PropertiesService.getScriptProperties();
@@ -240,11 +240,12 @@ function familyData_() {
     var rows = sh.getDataRange().getDisplayValues()
       .filter(function (r) { return r.join('').trim() !== ''; })
       .map(function (r) { return r.join(' | ').replace(/( \| )+$/, ''); });
-    out += '\n\n【' + name + '】\n' + rows.join('\n');
+    var text = rows.join('\n');
+    if (text.length > DATA_MAX_CHARS) text = text.slice(0, DATA_MAX_CHARS) + '\n（資料太長，後面省略）';
+    out += '\n\n【' + name + '】\n' + text; // 每張分開算長度，一張太長不會擠掉其他張
   });
   if (!out) return '';
-  if (out.length > DATA_MAX_CHARS) out = out.slice(0, DATA_MAX_CHARS) + '\n（資料太長，後面省略）';
-  return '\n\n以下是家人整理的資料，回答時可以查，找不到就說沒有，不要猜：' + out;
+  return '\n\n以下是家人整理的資料，回答時可以查，找不到就說沒有，不要猜。有相簿連結時直接附上連結：' + out;
 }
 
 // 讀這個人最近的對話，給 AI 當上下文（user/assistant 必須交替，且從 user 開始）
