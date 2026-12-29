@@ -1,6 +1,7 @@
 """把雲端相簿的照片做成小圖並加密，輸出到 locked/。
 
-用法：python scripts/album-thumbs.py <相簿資料夾> <金鑰檔>
+用法：python scripts/album-thumbs.py <相簿資料夾> <金鑰檔> [只新增的活動資料夾代碼 ...]
+不加代碼會全部重做；加了只做那幾個新活動，其他檔案不動。
 金鑰檔是 32 位元組的隨機金鑰，只放在自己的電腦，不可放進 repo。
 每個檔案：12 位元組 IV + AES-256-GCM 密文，檔名當作附加驗證資料。
 """
@@ -51,15 +52,17 @@ def album(job):
 
 
 def main():
-    base, keyfile = sys.argv[1:3]
+    base, keyfile, *only = sys.argv[1:]
     key = open(keyfile, "rb").read()
     assert len(key) == 32
     os.makedirs(OUT, exist_ok=True)
-    for f in os.listdir(OUT):
+    for f in [] if only else os.listdir(OUT):
         if re.fullmatch(r"[0-9a-f]{20}\.bin", f):
             os.remove(os.path.join(OUT, f))
     src = open(os.path.join(ROOT, "assets", "album.js"), encoding="utf-8").read()
     want = {m[1]: int(m[0]) for m in re.findall(r'"count": (\d+), "drive": "([^"]+)"', src)}
+    if only:
+        want = {i: want[i] for i in only}
     jobs = []
     for y in os.listdir(base):
         for d in os.listdir(os.path.join(base, y)):
