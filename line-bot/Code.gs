@@ -290,7 +290,7 @@ function upcoming_(birthdaysOnly) {
 
   if (!items.length) return birthdaysOnly ? '接下來 60 天沒有家人生日。' : '接下來 60 天還沒有排家庭活動。\n' + SITE;
   items.sort(function (x, y) { return x.date < y.date ? -1 : 1; });
-  return items.map(function (i) { return Number(i.date.slice(5, 7)) + '/' + Number(i.date.slice(8)) + ' ' + i.text; }).join('\n') +
+  return items.map(function (i) { return Number(i.date.slice(5, 7)) + (i.date.length > 7 ? '/' + Number(i.date.slice(8)) : ' 月') + ' ' + i.text; }).join('\n') +
     '\n\n' + SITE + 'activities.html';
 }
 

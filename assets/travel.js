@@ -3,7 +3,6 @@
   var trips = (window.FAMILY_TRIPS || []).slice().sort(function (a, b) {
     return a.start < b.start ? 1 : a.start > b.start ? -1 : 0;
   });
-  var icons = (window.FAMILY_ART && window.FAMILY_ART.icons) || {};
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -14,18 +13,27 @@
   function range(t) {
     if (!t.start) return "日期未定";
     var y = t.start.split("-")[0];
+    if (t.start.length === 7) return y + " 年 " + +t.start.slice(5) + " 月";
     return y + " 年 " + md(t.start) + (t.end && t.end !== t.start ? " ～ " + md(t.end) : "");
   }
   function nights(t) {
-    if (!t.start || !t.end) return "";
+    if (!t.start || !t.end) return (t.days || []).length ? t.days.length + " 天" : "";
     var n = Math.round((Date.parse(t.end) - Date.parse(t.start)) / 864e5) + 1;
     return n > 0 ? n + " 天" : "";
   }
+  // 還沒有照片的旅遊：畫一張山城夜景插圖當封面
+  var SCENE = '<svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<rect width="320" height="180" fill="#cfeaf5"/><circle cx="258" cy="42" r="20" fill="#ffc93c"/>' +
+    '<g fill="#fff"><ellipse cx="66" cy="38" rx="26" ry="9"/><ellipse cx="84" cy="32" rx="16" ry="9"/><ellipse cx="196" cy="28" rx="20" ry="7"/></g>' +
+    '<path d="M0 118 58 62l40 38 46-58 56 62 42-34 78 56v64H0z" fill="#9fd3c7"/><path d="M0 140 70 100l60 32 70-40 120 52v36H0z" fill="#5fb3a3"/>' +
+    '<path d="M44 74 272 58" stroke="#4a5b5e" stroke-width="2"/><path d="M160 66v9" stroke="#4a5b5e" stroke-width="2"/><rect x="142" y="75" width="36" height="21" rx="6" fill="#ff7a59"/><g fill="#fff"><rect x="147" y="80" width="7" height="8" rx="2"/><rect x="157" y="80" width="7" height="8" rx="2"/><rect x="167" y="80" width="7" height="8" rx="2"/></g>' +
+    '<g fill="#fff4dc"><rect x="30" y="122" width="34" height="34"/><rect x="250" y="116" width="40" height="40"/></g><g fill="#c2401c"><path d="M24 124 47 108l23 16z"/><path d="M243 118 270 99l27 19z"/></g><g fill="#ffc93c"><rect x="37" y="130" width="7" height="8"/><rect x="50" y="130" width="7" height="8"/><rect x="258" y="126" width="8" height="9"/><rect x="274" y="126" width="8" height="9"/></g>' +
+    '<path d="M0 156q40-8 80 0t80 0 80 0 80 0v24H0z" fill="#3a9ee4"/><path d="M0 168q40-6 80 0t80 0 80 0 80 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></svg>';
   function cover(t) {
     var p = (t.photos || [])[0];
     return p
       ? '<img src="' + esc(p.src) + '" alt="' + esc(p.caption || t.title) + '" loading="lazy">'
-      : '<span class="icon big">' + (icons["旅遊"] || "") + "</span>";
+      : SCENE;
   }
   function badge(t) {
     return '<span class="badge' + (t.status === "已完成" ? " done" : "") + '">' + esc(t.status || "計畫中") + "</span>";
@@ -43,7 +51,7 @@
             "<h3>" + esc(t.title) + "</h3>" +
             (t.place ? '<p class="meta">' + esc(t.place) + "</p>" : "") +
             (t.summary ? '<p class="note">' + esc(t.summary) + "</p>" : "") +
-            '<p class="more">' + (t.days || []).length + " 天行程 · " + (t.photos || []).length + " 張照片 →</p>" +
+            '<p class="more">' + (t.days || []).length + " 天行程" + ((t.photos || []).length ? " · " + t.photos.length + " 張照片" : "") + " →</p>" +
             "</div></a></li>"
           );
         }).join("")
@@ -76,7 +84,7 @@
   document.title = t.title + "｜家庭旅遊";
   var photos = t.photos || [];
   function dateOf(i) {
-    if (!t.start) return "";
+    if (!t.start || t.start.length < 10) return "";
     var d = new Date(Date.parse(t.start) + i * 864e5);
     return d.getUTCMonth() + 1 + "/" + d.getUTCDate() + " (" + "日一二三四五六".charAt(d.getUTCDay()) + ")";
   }
@@ -122,7 +130,7 @@
 
   html += "<section><h2>相簿</h2>" + (photos.length
     ? '<div class="gallery">' + thumbs(photos) + "</div>"
-    : '<p class="empty">還沒有照片。旅行回來後，把照片放進 <code>photos/' + esc(t.id) + '/</code>，再到 <code>assets/trips.js</code> 的 <code>photos</code> 加上檔名就會出現在這裡。</p>') +
+    : '<p class="empty">還沒有照片，等旅行回來再放上來。</p>') +
     "</section>";
 
   tripEl.innerHTML = html;
