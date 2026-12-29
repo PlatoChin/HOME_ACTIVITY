@@ -1,6 +1,6 @@
 // 家庭活動資料：新增活動時，在下方陣列加一筆即可。
 // 欄位：
-//   date      日期，格式 YYYY-MM-DD
+//   date      日期，格式 YYYY-MM-DD；還沒出發的旅遊只寫年月 YYYY-MM（網站是公開的）
 //   title     活動名稱
 //   type      "聚會" 會出現在家庭聚會頁；其他如 "旅遊"、"生日"、"節慶"、"日常"
 //   place     地點（可留空）
@@ -434,12 +434,12 @@ window.FAMILY_ACTIVITIES = [
     link: ""
   },
   {
-    date: "2027-04-12",
+    date: "2027-04",
     title: "大舅、大舅媽重慶七日遊（計畫中）",
     type: "旅遊",
     place: "重慶、大足、武隆、彭水、黔江",
     people: "大舅、大舅媽",
-    note: "請當地導遊包車，暫定 4/12～4/18。",
+    note: "請當地導遊包車。",
     link: "trip.html?id=2027-chongqing"
   }
 ];

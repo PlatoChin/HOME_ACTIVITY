@@ -27,7 +27,7 @@
       '<li class="item" data-type="' + esc(t) + '">' +
       '<span class="icon">' + (icons[t] || "") + "</span>" +
       '<div class="body">' +
-      '<p class="when"><time datetime="' + esc(a.date) + '">' + esc(d[0] + " / " + +d[1] + " / " + +d[2]) + '</time><span class="tag">' + esc(t) + "</span></p>" +
+      '<p class="when"><time datetime="' + esc(a.date) + '">' + esc(d[0] + " / " + +d[1] + (d[2] ? " / " + +d[2] : " 月")) + '</time><span class="tag">' + esc(t) + "</span></p>" +
       "<h3>" + title + "</h3>" +
       (meta ? '<p class="meta">' + meta + "</p>" : "") +
       (a.note ? '<p class="note">' + esc(a.note) + "</p>" : "") +
